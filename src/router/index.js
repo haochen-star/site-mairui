@@ -69,7 +69,7 @@ const routes = [
             component: () => import('@/views/ProductDetail')
           }
         ]
-      },
+      }
     ]
   }
 ]
@@ -80,9 +80,9 @@ const router = new VueRouter({
 
 router.beforeEach((to, from, next) => {
   if (to.meta.title) {
-    document.title = `杭州浮蝣生物科技有限公司-${to.meta.title}`
+    document.title = `合肥迈锐生物科技有限公司-${to.meta.title}`
   } else {
-    document.title = '杭州浮蝣生物科技有限公司'
+    document.title = '合肥迈锐生物科技有限公司'
   }
   next()
 })

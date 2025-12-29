@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="app-header">
-      <span>您好，欢迎来到 杭州浮蝣生物科技有限公司 官方网站！</span>
-      <span>TEL:17681819981</span>
+      <span>您好，欢迎来到 合肥迈锐生物科技有限公司 官方网站！</span>
+      <span>TEL:177 3022 1670</span>
     </div>
     <el-row style="background-color: #fff">
       <el-col :span="8">
         <div style="text-align: center" class="app-logo">
-          <img src="~@/assets/logo.png" width="100" height="100" />
+          <img src="~@/assets/logo.png" width="238" height="50" />
         </div>
       </el-col>
       <el-col :span="16">
@@ -49,11 +49,13 @@ export default {
   computed: {
     activeIndex() {
       // 获取当前路由的名称
-      const currentRouteName = this.$route.name;
+      const currentRouteName = this.$route.name
       // 检查当前路由是否是 product 的子路由
-      const isProductChild = this.$route.matched.some(route => route.path.startsWith('/product'));
+      const isProductChild = this.$route.matched.some((route) =>
+        route.path.startsWith('/product')
+      )
       // 如果是 product 的子路由，返回 product 的名称
-      return isProductChild ? 'Product' : currentRouteName;
+      return isProductChild ? 'Product' : currentRouteName
     },
     routers() {
       return this.$router.options.routes[0].children || []
@@ -81,7 +83,8 @@ export default {
 }
 .app-logo {
   overflow: hidden;
-  height: 100px;
+  height: 60px;
+  align-content: end;
 }
 .el-menu-demo {
   height: 100%;

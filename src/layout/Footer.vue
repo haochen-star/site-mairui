@@ -12,23 +12,23 @@
       <div class="footer-content-item">
         <span style="color: #ccc" class="mb20">联系我们</span>
         <div>
-          <p class="mb20" style="font-size: 14px">电话：17681819981</p>
+          <p class="mb20" style="font-size: 14px">电话：177 3022 1670</p>
           <p class="mb20" style="font-size: 14px">
-            地址：江苏省南京市栖霞区纬地路9号江苏生命科技园F7-316
+            地址：安徽省合肥市北航合肥科学城创新研究院主楼9层906室
           </p>
-          <p class="mb20" style="font-size: 14px">邮箱：276838825@qq.com</p>
+          <p class="mb20" style="font-size: 14px">邮箱：462036756@qq.com</p>
         </div>
       </div>
       <div class="footer-content-item">
         <span style="color: #ccc" class="mb20">详情咨询</span>
-        <img src="~@/assets/wechat.jpg" width="100px" height="100px" alt="" />
+        <img src="~@/assets/qrcode.png" width="100px" height="100px" alt="" />
       </div>
     </div>
     <div class="footer-text">
       <a href="https://beian.miit.gov.cn/" target="_blank"
         >浙ICP备2024098380号</a
       >
-      杭州浮蝣生物科技有限公司 Copyright All Rights Reserved
+      合肥迈锐生物科技有限公司 Copyright All Rights Reserved
     </div>
   </div>
 </template>
