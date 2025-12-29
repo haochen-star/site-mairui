@@ -83,8 +83,9 @@ function renderTextToImage(
  * @param {jsPDF} pdf - jsPDF 实例
  * @param {string} logoData - logo 的 base64 数据
  * @param {number} pdfWidth - PDF 宽度
+ * @param {string} qrcodeData - 二维码的 base64 数据（可选）
  */
-function addCompanyHeader(pdf, logoData, pdfWidth) {
+function addCompanyHeader(pdf, logoData, pdfWidth, qrcodeData = '') {
   const headerHeight = 50 // 增加 header 高度以容纳垂直布局
   // logo 原始尺寸：238 * 50 像素，宽高比约为 4.76:1
   const logoHeight = 12 // 稍微减小 logo 高度
@@ -98,6 +99,18 @@ function addCompanyHeader(pdf, logoData, pdfWidth) {
       pdf.addImage(logoData, 'PNG', logoX, logoY, logoWidth, logoHeight)
     } catch (error) {
       console.warn('添加 logo 失败:', error)
+    }
+  }
+
+  // 添加二维码（如果提供，放在 logo 右侧，靠右对齐）
+  if (qrcodeData) {
+    try {
+      // 二维码是 200 * 200 像素的正方形，高度和 logo 高度保持一致
+      const qrcodeSize = logoHeight // 二维码尺寸（正方形）
+      const qrcodeX = pdfWidth - 20 - qrcodeSize // 靠右对齐，右边距 20mm
+      pdf.addImage(qrcodeData, 'PNG', qrcodeX, logoY, qrcodeSize, qrcodeSize)
+    } catch (error) {
+      console.warn('添加二维码失败:', error)
     }
   }
 
@@ -137,12 +150,14 @@ function addCompanyHeader(pdf, logoData, pdfWidth) {
  * @param {HTMLElement} pdfContentElement - 包含产品说明的 DOM 元素
  * @param {string} productNo - 产品货号
  * @param {string} logoPath - logo 图片路径（可选）
+ * @param {string} qrcodePath - 二维码图片路径（可选）
  * @returns {Promise<void>}
  */
 export async function generateProductPdf(
   pdfContentElement,
   productNo,
-  logoPath = null
+  logoPath = null,
+  qrcodePath = null
 ) {
   if (!pdfContentElement) {
     throw new Error('PDF 内容元素不存在')
@@ -158,13 +173,23 @@ export async function generateProductPdf(
     }
   }
 
+  // 加载二维码（如果提供了路径）
+  let qrcodeData = ''
+  if (qrcodePath) {
+    try {
+      qrcodeData = await loadImage(qrcodePath)
+    } catch (error) {
+      console.warn('加载二维码失败:', error)
+    }
+  }
+
   // 创建 PDF 实例
   const pdf = new jsPDF()
   const pdfWidth = pdf.internal.pageSize.getWidth()
   const pdfHeight = pdf.internal.pageSize.getHeight()
 
   // 添加公司 header
-  const headerHeight = addCompanyHeader(pdf, logoData, pdfWidth)
+  const headerHeight = addCompanyHeader(pdf, logoData, pdfWidth, qrcodeData)
 
   // 临时放大表格字体以提高可读性
   const originalFontSize = pdfContentElement.style.fontSize
@@ -238,7 +263,7 @@ export async function generateProductPdf(
       if (pageNum > 1) {
         pdf.addPage()
         // 每页都添加 header
-        addCompanyHeader(pdf, logoData, pdfWidth)
+        addCompanyHeader(pdf, logoData, pdfWidth, qrcodeData)
       }
 
       // 计算当前页要显示的内容区域

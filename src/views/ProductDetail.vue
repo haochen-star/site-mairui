@@ -1,7 +1,9 @@
 <template>
   <el-card class="detail-container" v-loading="loading">
     <div v-if="!loading && product">
-      <h1 class="product-title">{{ product['产品名称'] || product['中文名称'] || '产品详情' }}</h1>
+      <h1 class="product-title">
+        {{ product['产品名称'] || product['中文名称'] || '产品详情' }}
+      </h1>
       <!-- 产品图片 -->
       <ProductImageGallery :original-product="originalProduct" />
 
@@ -9,14 +11,20 @@
         <el-tab-pane label="产品说明">
           <div class="table-container">
             <table ref="pdfContent" style="margin-top: 20px">
-              <tr v-for="(value, key, index) in product" :key="key" :class="{ 'zebra-stripe': index % 2 !== 0 }">
-                <td>{{ key }}: </td>
+              <tr
+                v-for="(value, key, index) in product"
+                :key="key"
+                :class="{ 'zebra-stripe': index % 2 !== 0 }"
+              >
+                <td>{{ key }}:</td>
                 <td>{{ formatValue(value) }}</td>
               </tr>
             </table>
           </div>
           <div style="margin-top: 10px">
-            <el-button type="primary" @click="generatePdf" :loading="isLoading">下载说明书</el-button>
+            <el-button type="primary" @click="generatePdf" :loading="isLoading"
+              >下载说明书</el-button
+            >
           </div>
         </el-tab-pane>
       </el-tabs>
@@ -71,7 +79,7 @@ export default {
 
       try {
         const response = await getProductDetail(productNo)
-        
+
         if (response.data.success && response.data.data.product) {
           const apiProduct = response.data.data.product
           // 保存原始数据，用于获取 details.imgDesc
@@ -84,7 +92,8 @@ export default {
         }
       } catch (error) {
         console.error('获取产品详情错误:', error)
-        this.error = error.response?.data?.message || '获取产品信息失败，请稍后重试'
+        this.error =
+          error.response?.data?.message || '获取产品信息失败，请稍后重试'
         this.$message.error(this.error)
       } finally {
         this.loading = false
@@ -96,26 +105,26 @@ export default {
      */
     mapProductData(apiProduct) {
       const mapped = {}
-      
+
       // 基本信息
       if (apiProduct.productNo) {
         mapped['产品货号'] = apiProduct.productNo
         mapped['货号'] = apiProduct.productNo
       }
-      
+
       if (apiProduct.cnName) {
         mapped['产品名称'] = apiProduct.cnName
         mapped['中文名称'] = apiProduct.cnName
       }
-      
+
       if (apiProduct.productSpec) {
         mapped['规格'] = apiProduct.productSpec
       }
-      
+
       if (apiProduct.price) {
         mapped['价格'] = apiProduct.price
       }
-      
+
       if (apiProduct.type) {
         mapped['产品类型'] = this.getProductTypeName(apiProduct.type)
       }
@@ -123,7 +132,7 @@ export default {
       // 如果是科研检测试剂，需要展开 details 对象
       if (apiProduct.details && typeof apiProduct.details === 'object') {
         const details = apiProduct.details
-        
+
         // 映射 details 中的字段
         const detailMapping = {
           productName: '产品名称',
@@ -161,10 +170,14 @@ export default {
           background: '背景介绍',
           tissueExpression: '组织表达'
         }
-        
+
         // 将 details 中的字段添加到映射对象中
-        Object.keys(detailMapping).forEach(key => {
-          if (details[key] !== undefined && details[key] !== null && details[key] !== '') {
+        Object.keys(detailMapping).forEach((key) => {
+          if (
+            details[key] !== undefined &&
+            details[key] !== null &&
+            details[key] !== ''
+          ) {
             mapped[detailMapping[key]] = details[key]
           }
         })
@@ -178,10 +191,10 @@ export default {
      */
     getProductTypeName(type) {
       const typeMap = {
-        'elisa_kit': 'ELISA试剂盒',
-        'tyramide_tsa_kit': '酪酰胺多色荧光染色试剂盒',
-        'research_test_reagent': '科研检测试剂',
-        'other': '其他'
+        elisa_kit: 'ELISA试剂盒',
+        tyramide_tsa_kit: '酪酰胺多色荧光染色试剂盒',
+        research_test_reagent: '科研检测试剂',
+        other: '其他'
       }
       return typeMap[type] || type
     },
@@ -199,13 +212,12 @@ export default {
       return value
     },
 
-
     /**
      * 生成 PDF
      */
     async generatePdf() {
       if (this.isLoading) return
-      
+
       if (!this.product) {
         this.$message.warning('产品信息不存在，无法生成 PDF')
         return
@@ -219,14 +231,15 @@ export default {
         }
 
         // 获取产品货号
-        const productNo = this.product['产品货号'] || this.product['货号'] || '产品'
-        
+        const productNo =
+          this.product['产品货号'] || this.product['货号'] || '产品'
+
         // 加载 logo 路径
         const logoPath = require('@/assets/logo.png')
-        
+        const qrcodePath = require('@/assets/qrcode.png')
         // 调用 PDF 生成工具
-        await generateProductPdf(pdfContent, productNo, logoPath)
-        
+        await generateProductPdf(pdfContent, productNo, logoPath, qrcodePath)
+
         this.$message.success('PDF 下载成功')
       } catch (error) {
         console.error('生成PDF时出错:', error)
@@ -250,7 +263,7 @@ export default {
     justify-content: center;
     align-items: center;
     height: 100%;
-    
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -262,11 +275,12 @@ export default {
     background-color: #f5f5f5;
   }
 
-  td, th {
+  td,
+  th {
     border: 1px solid #ddd;
     padding: 8px;
     text-align: left;
-    
+
     &:first-child {
       font-weight: bold;
       width: 200px;
