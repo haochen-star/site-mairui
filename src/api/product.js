@@ -22,3 +22,10 @@ export function getProductDetail(identifier) {
   return request.get(`/api/product/${identifier}`)
 }
 
+/**
+ * 获取产品类型列表
+ * @returns {Promise}
+ */
+export function getProductTypes() {
+  return request.get('/api/product/types')
+}

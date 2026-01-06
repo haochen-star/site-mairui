@@ -129,7 +129,7 @@ export default {
         mapped['产品类型'] = this.getProductTypeName(apiProduct.type)
       }
 
-      // 如果是科研检测试剂，需要展开 details 对象
+      // 如果是重组兔单克隆抗体，需要展开 details 对象
       if (apiProduct.details && typeof apiProduct.details === 'object') {
         const details = apiProduct.details
 
@@ -193,7 +193,7 @@ export default {
       const typeMap = {
         elisa_kit: 'ELISA试剂盒',
         tyramide_tsa_kit: '酪酰胺多色荧光染色试剂盒',
-        research_test_reagent: '科研检测试剂',
+        research_test_reagent: '重组兔单克隆抗体',
         other: '其他'
       }
       return typeMap[type] || type
